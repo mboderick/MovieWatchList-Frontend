@@ -1,7 +1,8 @@
-const API_URL = window.location.hostname === "localhost" ||
-                window.location.hostname === "127.0.0.1"
-    ? "http://localhost:5001"
-    : "https://moviewatchlist-backend-d1xh.onrender.com";
+const API_BASE_URL =
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1"
+        ? "http://localhost:5001"
+        : "https://moviewatchlist-backend-d1xh.onrender.com";
 const TOKEN_KEY = "movieWatchListToken";
 
 const authView = document.querySelector("#auth-view");
