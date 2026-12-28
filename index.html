@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101827" />
+    <meta
+      name="description"
+      content="Keep track of the movies you want to watch."
+    />
+    <title>Movie Watch List</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="MovieWatchList home">
+        <span class="brand-mark"><img src="final2.png" alt="logo" /></span
+        ><span>Movie<span class="brand-accent"> Watch List</span></span>
+      </a>
+      <div class="topbar-actions">
+        <span id="welcome-user" class="welcome-user"></span>
+        <button
+          id="logout-btn"
+          class="button button-quiet hidden"
+          type="button"
+        >
+          Log out
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section id="auth-view" class="auth-layout">
+        <div class="intro">
+          <p class="eyebrow">YOUR PERSONAL MOVIE SPACE</p>
+          <h1>Every great movie<br /><span>starts on your list.</span></h1>
+          <p class="intro-copy">
+            Save movies, organise your watchlists, and keep your next movie
+            night close.
+          </p>
+        </div>
+
+        <div class="auth-card">
+          <div class="auth-tabs" role="tablist" aria-label="Account options">
+            <button class="auth-tab active" data-auth-tab="login" type="button">
+              Log in
+            </button>
+            <button class="auth-tab" data-auth-tab="register" type="button">
+              Create account
+            </button>
+          </div>
+          <form id="login-form" class="auth-form">
+            <h2>Welcome back</h2>
+            <p class="muted">Log in to continue to your movies.</p>
+            <label for="login-email">Email address</label>
+            <input
+              id="login-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              required
+            />
+            <label for="login-password">Password</label>
+            <input
+              id="login-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Your password"
+              required
+            />
+            <button class="button button-primary button-full" type="submit">
+              Log in
+            </button>
+          </form>
+          <form id="register-form" class="auth-form hidden">
+            <h2>Create your account</h2>
+            <p class="muted">Start building your personal movie space.</p>
+            <label for="register-name">Full name</label>
+            <input
+              id="register-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              placeholder="Your name"
+              required
+            />
+            <label for="register-email">Email address</label>
+            <input
+              id="register-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              required
+            />
+            <label for="register-password">Password</label>
+            <input
+              id="register-password"
+              name="password"
+              type="password"
+              autocomplete="new-password"
+              minlength="8"
+              placeholder="At least 8 characters"
+              required
+            />
+            <button class="button button-primary button-full" type="submit">
+              Create account
+            </button>
+          </form>
+          <p
+            id="auth-message"
+            class="status-message"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </div>
+      </section>
+
+      <section id="app-view" class="app-view hidden">
+        <div class="dashboard-heading">
+          <div>
+            <p class="eyebrow">YOUR COLLECTION</p>
+            <h1>Movie dashboard</h1>
+            <p class="muted">Keep your movies and watchlists organised.</p>
+          </div>
+        </div>
+
+        <nav class="main-tabs" aria-label="Dashboard sections">
+          <button class="main-tab active" data-view="movies" type="button">
+            Movies
+          </button>
+          <button class="main-tab" data-view="watchlists" type="button">
+            Watchlists
+          </button>
+        </nav>
+
+        <section id="movies-panel" class="panel">
+          <div class="section-heading">
+            <div>
+              <h2>All movies</h2>
+              <p class="muted">Movies available in the collection.</p>
+            </div>
+            <button
+              id="show-movie-form"
+              class="button button-primary"
+              type="button"
+            >
+              ＋ Add movie
+            </button>
+          </div>
+          <form id="movie-form" class="inline-form hidden">
+            <div class="form-grid">
+              <div>
+                <label for="movie-title">Movie title *</label
+                ><input
+                  id="movie-title"
+                  name="title"
+                  required
+                  placeholder="e.g. The Dark Knight"
+                />
+              </div>
+              <div>
+                <label for="movie-genre">Genre</label
+                ><input
+                  id="movie-genre"
+                  name="genre"
+                  placeholder="e.g. Action"
+                />
+              </div>
+              <div>
+                <label for="movie-year">Release year</label
+                ><input
+                  id="movie-year"
+                  name="releaseYear"
+                  type="number"
+                  min="1888"
+                  max="2100"
+                  placeholder="e.g. 2008"
+                />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="button button-primary" type="submit">
+                Save movie</button
+              ><button
+                id="cancel-movie-form"
+                class="button button-outline"
+                type="button"
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+          <div id="movies-list" class="movie-grid"></div>
+        </section>
+
+        <section id="watchlists-panel" class="panel hidden">
+          <div class="section-heading">
+            <div>
+              <h2>Your watchlists</h2>
+              <p class="muted">
+                Create lists for different moods and occasions.
+              </p>
+            </div>
+            <button
+              id="show-list-form"
+              class="button button-primary"
+              type="button"
+            >
+              ＋ New watchlist
+            </button>
+          </div>
+          <form id="watchlist-form" class="inline-form hidden">
+            <div class="form-grid">
+              <div>
+                <label for="list-name">Watchlist name *</label
+                ><input
+                  id="list-name"
+                  name="name"
+                  required
+                  placeholder="e.g. Weekend movies"
+                />
+              </div>
+              <div class="form-wide">
+                <label for="list-description">Description</label
+                ><input
+                  id="list-description"
+                  name="description"
+                  placeholder="A short description (optional)"
+                />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="button button-primary" type="submit">
+                Create watchlist</button
+              ><button
+                id="cancel-list-form"
+                class="button button-outline"
+                type="button"
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+          <div id="watchlists-list" class="watchlist-grid"></div>
+        </section>
+        <p
+          id="app-message"
+          class="status-message"
+          role="status"
+          aria-live="polite"
+        ></p>
+      </section>
+    </main>
+
+    <footer>
+      <span>Movie Watch List</span><span>Developed by Mbo Derick</span>
+    </footer>
+  </body>
+</html>
